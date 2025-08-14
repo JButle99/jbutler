@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Lesson Examples</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .example-block {
+            margin-bottom: 30px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        button {
+            margin-top: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+ <h1 id="title">DOM Lesson Examples</h1>
+   <p>Follow along</p>
+   <div class="example-block">
+        <h2 id="Greeting">Example 1: Create and Append Elements</h2>
+        <p class="description">This is a description paragraph.</p>
+        <button id="Clickme">Click me</button>
+        <p id="message"> This text willl change</p>
+        <ul>
+            <li class="item">Apple</li>
+             <li class="item">Banana</li>
+              <li class="item">Pear</li>
+               <li class="item">Peach</li>
+        </ul>
+        <button id="test">Test button </button>
+        <p id="Button">Pre-button press</p>
+    </div>
+
+    <script>
+        const heading = document.getElementById("title");
+        heading.innerText="DOM Updated!";
+        heading.style.color= "red";
+        document.getElementById("Clickme" ).addEventListener("click", function(){
+            document.getElementById("message").innerText = "Button Clicked"
+        })
+
+        const h2 = document.getElementById("Greeting");
+        h2.innerText = "Howdy";
+        h2.style.color= "blue";
+
+        const items = document.getElementsByClassName("item");
+        for(let i = 0; i < items.length; i++){
+            items[i].innerText="Fruit";
+        }
+        const button = document.getElementById("test").addEventListener("click", function(){
+            document.getElementById("Button").innerText = "Post-Button Press"
+        })
+    </script>
+
+       
+    </script>
+ 
+</body>
+</html>
+ 

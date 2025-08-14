@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Center</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        #output {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .pet-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 200px;
+            padding: 15px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .pet-card h2 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        .pet-card p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐾 Pet Adoption Center 🐾</h1>
+    <div id="output"></div>
+
+    <script>
+        /***********************
+         * PROVIDED HELPER CODE *
+         ***********************/
+        function createPetCard(pet) {
+            const card = document.createElement("div");
+            card.className = "pet-card";
+            card.innerHTML = `
+                <h2>${pet.name}</h2>
+                <p>Type: ${pet.type}</p>
+                <p>Age: ${pet.age} years</p>
+                ${pet.breed ? `<p>Breed: ${pet.breed}</p>` : ""}
+                ${pet.behavior ? `<p>${pet.behavior()}</p>` : ""}
+            `;
+            document.getElementById("output").appendChild(card);
+        }
+
+        /***********************
+         * STUDENT CODE STARTS *
+         ***********************/
+        
+        // 1. Create a Pet class with properties: name, type, age
+        //    Add a method called behavior() that returns:
+        //    `${name} is looking for a loving home!`
+        class Pet {
+            constructor(name, type, age) {
+                this.name = name;
+                this.type = type;
+                this.age = age;
+            }
+            displayInfo() {
+                return `${this.name} is looking for a loving home!`;
+            }
+        }
+
+        // 2. Create a Dog class that extends Pet
+        //    Add a property: breed
+        //    Override the behavior() method to return:
+        //    `${name} is a friendly ${breed} who loves walks!`
+        class Dog extends Pet{
+            constructor(name,type,age,){
+                super(name,"Dog",age);
+                this.breed = breed; // Assuming type is the breed
+            }
+                displayInfo(){
+                    return `This ${name} is a friendly ${breed} who loves wallks!`
+                };
+           
+        };
+        class Cat extends Pet{
+            constructor(name,type,age){
+                super(name,"Cat",age);
+              
+            }
+             
+        
+    };
+
+        // 3. Create these pets:
+        //    - A generic pet (e.g., "Mittens", "Cat", 2)
+        //    - A dog (e.g., "Buddy", "Dog", 4, "Golden Retriever")
+
+    const Kitten = new Cat("Mittens","Cat",5);
+    const Pup = new Dog("MotoMoto", "Dog", 1, "Great Pyreanese mixed with Boxer and Golden Lab")
+        // 4. Pass each created pet to createPetCard() to display it on the page
+    createPetCard(Kitten.name, Kitten.displayInfo());
+
+        /***********************
+         * STUDENT CODE ENDS   *
+         ***********************/
+    </script>
+</body>
+</html>

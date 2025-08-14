@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" contents=" width-device-width, intial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #output {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .product-card{
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            width: 200px;
+            box-shadow: 2px 2px 5px black;
+
+        }
+        .product-card h2 { 
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        .product-card p {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Your Products
+    </h1>
+    <div id="output"></div>
+    <script>
+        function createProductCard(title,details){
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `<h2>${title}</h2>${details}`
+            document.getElementById("output").appendChild(card)
+        };
+        class Product {
+            constructor(name, price, category, stock) {
+                this.name = name;
+                this.price = price;
+                this.category = category;
+                this.stock = stock;
+            };
+            displayInfo(){
+                return `<p>Price: $${this.price}</p>
+                 <p>Category: ${this.category}</p>
+                 <p>Stock: ${this.stock}</p>`;
+            };
+            applyDiscount(percent) {
+              const percentAmount = this.price * (percent / 100);
+              this.price -= percentAmount;
+              return `<p>${percent}% discount applied. New price: $${this.price.toFixed(2)}</p>`;
+            };
+          
+        };
+        class ElectronicProduct extends Product {
+            constructor(name, price, category, stock, warrantyYears) {
+                super(name, price, "Electronics", stock);
+                this.warrantyYears = warrantyYears;
+            };
+            displayInfo() {
+                return super.displayInfo() + `<p>Warranty: ${this.warrantyYears} years</p>`;
+            };
+        };
+        class GroceryProduct extends Product {
+            constructor(name, price, category, stock, expirationDate) {
+                super(name, price, "Grocery", stock);
+                this.expirationDate = expirationDate;
+            };
+            displayInfo() {
+                return super.displayInfo() + `<p>Expiration Date: ${this.expirationDate}</p>`;
+            };
+        };
+        const laptop = new ElectronicProduct("Laptop", 1200, "Electronics", 15, 2);
+        const shirt = new Product("Shirt", 25, "Clothing", 50);
+        const milk = new GroceryProduct("Milk", 3.5, "Grocery", 30, "2025-12-31");
+
+
+        createProductCard(laptop.name, laptop.displayInfo());
+        createProductCard(shirt.name, shirt.displayInfo());
+        createProductCard(milk.name, milk.displayInfo());
+    </script>
+</body>
+</html>
